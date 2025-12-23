@@ -1,5 +1,5 @@
 
-import { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Layout } from './components/Layout';
 import { ShareModal } from './components/ShareModal';
 import { AppState, FortuneStatus } from './types';
@@ -98,6 +98,11 @@ const App = () => {
       });
       
       const res = await analyzeFortune(state.image, state.event, timeStr);
+      
+      if (res.isCompliant === false) {
+        throw new Error(res.complianceReason || '检测不到清晰面部气色，请重新拍摄。');
+      }
+
       setState(prev => ({ ...prev, result: res, isAnalyzing: false }));
       triggerVibrate(50);
     } catch (err: any) {
